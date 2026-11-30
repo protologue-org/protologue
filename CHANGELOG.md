@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.9.2 (2026-12-01)
+
+Four new entries, two comparison pages and one updated entry. Every source added in this release was opened and checked against its title and authors on 2026-11-30.
+
+**Added: recent terms**
+- Termination Lag (PTL-0276): the steps a coding agent takes after its first correct patch before it stops. Source: Cim, Topcu and Kandemir (2026), arXiv 2611.14960.
+
+**Added: established terms**
+- On-Policy Distillation (PTL-0277), also called Generalized Knowledge Distillation (GKD). Sources: Agarwal et al. (2023); Kevin Lu, Thinking Machines Lab (2025).
+- Gradient Routing (PTL-0278), including the GRAFT variant. Sources: Cloud et al. (2024); Ward et al. (2026); Anthropic Alignment Science Blog (October 2026).
+- Generative Engine Optimization (PTL-0279). Source: Aggarwal et al. (2023).
+
+**Added: comparisons**
+- On-Policy Distillation vs Knowledge Distillation.
+- Termination Lag vs Overthinking.
+
+**Updated**
+- Tool Poisoning: now covers MCP rug pulls (a server changing a tool's description after approval) and the tool update gap (agent frameworks trusting updated tool code without re-checking it). New source: Kan et al. (2026), arXiv 2611.01976. The Invariant Labs source now names its authors.
+
+**Fixed**
+- A doubled bullet in the 1.6.0 notes below.
+
 ## 1.9.1 (2026-11-27)
 
 Two new entries for terms that spread in November 2026. Every source added in this release was opened and checked against its title and authors on 2026-11-26.
@@ -65,7 +87,7 @@ Ten new entries, one comparison page and updates from vendor documentation. Ever
 - PPO vs GRPO.
 
 **Added: site**
-- - A separate section for proposed terms at /proposed/: names coined by Protologue itself, each linked to the dated newsletter issue or note where it was first published and marked as not yet in general use. Proposed terms are kept out of the taxonomy, its identifiers, datasets, llms.txt term lists, the MCP server and the feed until others use them, and then move into the taxonomy under the normal rules. The About page and llms.txt explain the policy. There are no proposed terms yet.
+- A separate section for proposed terms at /proposed/: names coined by Protologue itself, each linked to the dated newsletter issue or note where it was first published and marked as not yet in general use. Proposed terms are kept out of the taxonomy, its identifiers, datasets, llms.txt term lists, the MCP server and the feed until others use them, and then move into the taxonomy under the normal rules. The About page and llms.txt explain the policy. There are no proposed terms yet.
 
 **Changed**
 - Interleaved Thinking: notes that, from November 2026, Anthropic's API rejects requests that edit the system prompt, tools or an earlier message and then send back a later thinking block. Source: Anthropic release notes.

@@ -672,3 +672,55 @@
   added: 2026-11-27
   sources:
     - {title: "External sandboxes for coding agents", authors: "Simon Willison (Prime Radiant)", year: 2026, url: "https://blog.primeradiant.com/external-sandboxes-for-coding-agents/"}
+
+- id: termination-lag
+  term: Termination Lag
+  category: failure-modes
+  definition: Termination lag is the number of steps a coding agent takes after it first produces a correct patch, before it ends its run; the steps are mostly spent verifying and exploring rather than changing the solution.
+  body: Cim, Topcu and Kandemir of Penn State named the measure in a November 2026 paper, alongside time to first correct patch (TTFCP), the number of steps until a patch first passes the benchmark's tests; formally, termination lag is the agent's final step minus its first correct-patch step. They recorded and tested every intermediate patch for five models in OpenHands and mini-SWE-agent on SWE-bench Verified, SWE-bench Multilingual and SWE-bench Pro. Across their settings, 38 to 82% of runs that reached a correct patch were already correct at their first source-code edit, and a median of 35 to 60% of steps came after the first correct patch, mostly verification (48 to 63% of those steps) and exploration (15 to 29%). The correct patch survived to the end in 61 to 96% of runs, while 1 to 8% of runs broke it and ended with an incorrect patch. The authors propose no stopping rule; stopping at the first correct patch is an oracle upper bound, and a practical rule would have to decide when to submit from evidence available during the run. Each task was run once. Termination lag concerns agent steps, whereas overthinking describes excess reasoning tokens within a single response.
+  aliases: [TL, coding agent termination lag]
+  related: [coding-agent, overthinking, swe-bench, harness-engineering, evals]
+  introduced: 2026
+  added: 2026-12-01
+  sources:
+    - {title: "Termination Lag: Coding Agents Solve Early but Stop Late", authors: "Cim, Topcu and Kandemir", year: 2026, url: "https://arxiv.org/abs/2611.14960"}
+
+- id: on-policy-distillation
+  term: On-Policy Distillation
+  category: foundations
+  definition: On-policy distillation is a form of knowledge distillation in which the student model is trained on sequences it generates itself, with a teacher model providing feedback on each of those sequences, typically token by token, instead of the student imitating fixed teacher-written outputs.
+  body: Agarwal et al. of Google DeepMind introduced the approach as Generalized Knowledge Distillation (GKD) in 2023 (ICLR 2024). They argued that standard distillation of autoregressive models suffers from a distribution mismatch between the output sequences seen during training and those the student generates at inference, and addressed it by training the student on its self-generated outputs with feedback from the teacher. GKD also allows divergences other than the usual forward KL between student and teacher, and can be combined with reinforcement learning fine-tuning; it was evaluated on summarization, translation, arithmetic reasoning and task-agnostic instruction-tuning distillation. A 2025 Thinking Machines post by Kevin Lu popularized the method for post-training reasoning models, describing it as combining on-policy training with a dense reward signal and using a per-token reverse KL to the teacher. The post cites the Qwen3 technical report, in which on-policy distillation reached 74.4% on AIME'24 in 1,800 GPU hours, against 67.6% in 17,920 GPU hours for reinforcement learning and 55.0% for off-policy distillation alone.
+  aliases: [GKD, Generalized Knowledge Distillation, on-policy knowledge distillation]
+  broader: [knowledge-distillation]
+  related: [rlvr, group-relative-policy-optimization, reasoning-model, fine-tuning, rlhf]
+  introduced: 2023
+  added: 2026-12-01
+  sources:
+    - {title: "On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes", authors: "Agarwal et al.", year: 2023, url: "https://arxiv.org/abs/2306.13649"}
+    - {title: "On-Policy Distillation", authors: "Kevin Lu (Thinking Machines Lab)", year: 2025, url: "https://www.thinkingmachines.ai/blog/on-policy-distillation/"}
+
+- id: gradient-routing
+  term: Gradient Routing
+  category: foundations
+  definition: Gradient routing is a training method that applies data-dependent masks to gradients during backpropagation, so that what is learned from chosen examples is confined to designated parts of a network, which can then be inspected or removed.
+  body: Cloud et al. introduced gradient routing in 2024 as a way to isolate capabilities to specific subregions of a neural network. They showed three uses, learning representations partitioned in an interpretable way, robust unlearning by ablating a pre-specified subregion, and scalable oversight of a reinforcement learner by localizing modules responsible for different behaviors, and noted that it works even when only part of the data is labeled. In 2026 Ward et al. applied it to unintended behaviors in reinforcement learning, reporting that ablating the parameters that absorbed those behaviors reduced or stopped them while keeping improved performance on target tasks, in models from 135M to 8B parameters. The Anthropic Alignment Science blog described one variant, Gradient Routing Adapter Fine-Tuning (GRAFT), in October 2026; when a monitor flags a rollout, gradient updates go only to a FORGET adapter, which is removed after training. In its Qwen3-8B experiment the blog reports reward hacking dropping to nearly zero after ablation, whereas penalizing flagged rollouts led the model to a hack the monitor could not detect. The approach localizes undesired behavior rather than penalizing it.
+  aliases: [GRAFT, Gradient Routing Adapter Fine-Tuning, expand-route-ablate]
+  related: [reward-hacking, rlvr, chain-of-thought-monitoring, low-rank-adaptation, emergent-misalignment, activation-steering]
+  introduced: 2024
+  added: 2026-12-01
+  sources:
+    - {title: "Gradient Routing: Masking Gradients to Localize Computation in Neural Networks", authors: "Cloud et al.", year: 2024, url: "https://arxiv.org/abs/2410.04332"}
+    - {title: "Gradient Routing Localizes and Removes Unintended Behaviors in RL", authors: "Ward et al.", year: 2026, url: "https://arxiv.org/abs/2610.17062"}
+    - {title: "Reducing Reward Hacking by Localizing Bad Behavior Instead of Penalizing It", authors: "Hu, Ward et al. (Anthropic Alignment Science Blog)", year: 2026, url: "https://alignment.anthropic.com/2026/graft/"}
+
+- id: generative-engine-optimization
+  term: Generative Engine Optimization
+  category: retrieval-tools
+  definition: Generative engine optimization (GEO) is the practice of adapting web content so that it is more visible in, and more often cited by, the answers of generative engines, search systems that use large language models to synthesize responses from multiple sources.
+  body: Aggarwal et al. introduced the term in 2023 (KDD 2024), formalizing LLM-based search systems as generative engines and treating GEO as a black-box optimization problem for content creators, with visibility metrics for how prominently a source appears in a generated answer. They released GEO-bench, a benchmark of diverse user queries across multiple domains with relevant web sources, and reported that GEO methods can increase visibility in generative engine responses by up to 40%, with efficacy varying by domain. The term is used by analogy with search engine optimization, but the target is inclusion and citation in a synthesized answer rather than a ranked list of links.
+  aliases: [GEO]
+  related: [retrieval-augmented-generation, web-search-tool, citation-generation, reranking]
+  introduced: 2023
+  added: 2026-12-01
+  sources:
+    - {title: "GEO: Generative Engine Optimization", authors: "Aggarwal et al.", year: 2023, url: "https://arxiv.org/abs/2311.09735"}
