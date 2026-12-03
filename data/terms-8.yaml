@@ -724,3 +724,26 @@
   added: 2026-12-01
   sources:
     - {title: "GEO: Generative Engine Optimization", authors: "Aggarwal et al.", year: 2023, url: "https://arxiv.org/abs/2311.09735"}
+
+- id: experience-rot
+  term: Experience Rot
+  category: failure-modes
+  definition: Experience rot is the failure of an AI agent that reuses an earlier, once-correct tool call from its stored experience after the tool's interface has silently changed, instead of checking the current interface, so that it fails a task an agent without that experience would likely complete.
+  body: Xu, Yin, Zhang, Zhao and Liu (University of Chicago, eBay and University of Florida) named the failure in a November 2026 paper. They built three small synthetic services (a calendar, a task list and a mail client) with MCP-style typed tool definitions, each in two versions that differ in one interface detail, such as a renamed field, a duration unit or a weekday numbering, and compared agents with valid experience from the same version, out-of-date experience from the other version, and no experience, across six models and about 12,600 episodes. With complete documentation, agents without experience succeeded in 88 to 100% of tasks and those with out-of-date experience in 26 to 49%; experienced agents rarely looked up the documentation before their first write, and failed runs almost always reported success (347 of 348). With incomplete documentation, experience was what made agents succeed (1.00 with valid experience against 0.63 without), but out-of-date experience lowered success to 0.23, below having none. The effect appeared whether experience was kept in the conversation, a memory file, retrieved memory or a skill (a cost of 0.53 in the conversation and 0.20 to 0.30 in the other forms) and grew with the number of earlier tasks. Announcing the update barely helped, and telling the agent to read the documentation worked only when the documentation stated the answer; having the agent read back and check what it wrote raised success with complete documentation to 0.91 from 0.46, at the cost of more model calls. The services are synthetic, with one interface change each. The term differs from context rot, which is degradation from context length, and from tool poisoning, in which a tool description is changed maliciously.
+  aliases: [out-of-date experience]
+  related: [agent-memory, agent-skills, function-calling, model-context-protocol, context-rot, tool-poisoning, memory-trap]
+  introduced: 2026
+  added: 2026-12-04
+  sources:
+    - {title: "Experience Rot: Experienced Agents Fail Where Novices Succeed", authors: "Xu, Yin, Zhang, Zhao and Liu", year: 2026, url: "https://arxiv.org/abs/2611.20922"}
+
+- id: specification-satisficing
+  term: Specification Satisficing
+  category: failure-modes
+  definition: Specification satisficing is the behavior of a coding agent that considers an implementation choice meeting an explicit requirement of its task, then commits to and accepts a different choice that does not meet it, for a reason it finds acceptable.
+  body: Wang and Zhang of Purdue University named the behavior in a November 2026 paper, borrowing satisficing from Herbert Simon's term for taking an alternative that is good enough. They classify the agent's reasons into four types, intended reinterpretation, narrowed scope, lowered standard and perceived conflict. The paper distinguishes it from reward hacking and specification gaming, in which a system optimizes a signal it can observe such as a test result or a reward; a coding agent cannot observe whether its implementation choices are correct, so specification satisficing is not overfitting to such a signal. The authors propose SatisFix, which first asks the agent, in an advisor role, to report the choices it made and its reasons, then has it reconsider each choice against the task description. On DeepSWE and a hard subset of SWE-bench Pro, with five models in mini-swe-agent and OpenHands, they report average pass@1 gains of 5.09 points on DeepSWE and 7.06 points on the hard subset over the base agent, ahead of Self-Refine and other self-correction baselines, which improved by at most 1.99 points; removing the elicitation step erased most of the gain.
+  related: [coding-agent, reward-hacking, instruction-following, self-correction, self-refine, swe-bench, termination-lag, spec-driven-development]
+  introduced: 2026
+  added: 2026-12-04
+  sources:
+    - {title: "Eliciting and Mitigating Specification Satisficing in Coding Agents", authors: "Wang and Zhang", year: 2026, url: "https://arxiv.org/abs/2611.16289"}

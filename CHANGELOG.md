@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.9.3 (2026-12-04)
+
+Two new entries for failure modes of AI agents named in November 2026, and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-03.
+
+**Added: recent terms**
+- Experience Rot (PTL-0280): an agent reusing an earlier, once-correct tool call from its stored experience after the tool's interface silently changed, instead of checking the current interface. Source: Xu, Yin, Zhang, Zhao and Liu (2026), arXiv 2611.20922.
+- Specification Satisficing (PTL-0281): a coding agent considering a choice that meets an explicit requirement, then accepting a non-compliant one for a reason it finds acceptable. Source: Wang and Zhang (2026), arXiv 2611.16289.
+
+**Added: comparisons**
+- Specification Satisficing vs Reward Hacking.
+
 ## 1.9.2 (2026-12-01)
 
 Four new entries, two comparison pages and one updated entry. Every source added in this release was opened and checked against its title and authors on 2026-11-30.
