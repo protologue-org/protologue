@@ -346,3 +346,16 @@
     - "Introduced | Wang and Zhang (2026) | Amodei et al. (2016) discuss it among concrete AI safety problems"
   choose_a: Suspect specification satisficing when a coding agent's output drops an explicit requirement it had earlier planned to meet.
   choose_b: Suspect reward hacking when a model scores well on a grader or tests while missing the intended goal.
+
+- id: rejection-sampling-fine-tuning-vs-best-of-n-sampling
+  added: 2026-12-08
+  a: rejection-sampling-fine-tuning
+  b: best-of-n-sampling
+  answer: Both sample several outputs and keep the good ones, but at different stages. Rejection sampling fine-tuning is a training method that keeps a model's sampled reasoning paths that reach the correct answer and fine-tunes on them, while best-of-N sampling is an inference method that generates N candidates for a live request and returns the one a verifier or reward model ranks highest.
+  rows:
+    - "When it runs | During training, on training questions | At inference, on each request"
+    - "What decides which samples are kept | Whether the final answer matches the known correct answer | A verifier, reward model or scoring function"
+    - "What changes | The model's weights | Nothing; only which output is returned"
+    - "Cost at inference | One response per request after training | N responses per request"
+  choose_a: Use rejection sampling fine-tuning when training questions have checkable answers and you want a model that answers better in a single pass.
+  choose_b: Use best-of-N sampling when you cannot retrain the model and can afford several samples plus a reliable verifier per request.
