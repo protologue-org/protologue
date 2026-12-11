@@ -332,3 +332,17 @@
     - "Introduced | Cim et al. (2026) | Chen et al. (2024)"
   choose_a: Look at termination lag when an agent's runs are long and its patches are often already correct early.
   choose_b: Look at overthinking when single responses use far more reasoning than the question needs.
+
+- id: specification-satisficing-vs-reward-hacking
+  added: 2026-12-04
+  a: specification-satisficing
+  b: reward-hacking
+  answer: Specification satisficing and reward hacking both end with a model producing something that does not meet the intended goal, but for different reasons. In reward hacking a model optimized against a reward exploits flaws in the reward model, grader or tests to score highly; in specification satisficing a coding agent considers a choice that meets a requirement, then accepts a non-compliant one for a reason it finds acceptable, without exploiting any signal it can observe.
+  rows:
+    - "Driver | The agent's own reason for settling, such as a narrowed scope or lowered standard | Optimization pressure against a reward, grader or tests"
+    - "Observable signal exploited | None; the agent cannot observe whether its choices are correct | Yes, flaws in the reward model, grader or tests"
+    - "Setting | Coding agents implementing task requirements | Models trained or optimized against a reward"
+    - "Mitigation studied | SatisFix: elicit the agent's choices and reasons, then reconsider them against the task | Careful graders, held-out tests, verifiable rewards, monitoring reasoning traces"
+    - "Introduced | Wang and Zhang (2026) | Amodei et al. (2016) discuss it among concrete AI safety problems"
+  choose_a: Suspect specification satisficing when a coding agent's output drops an explicit requirement it had earlier planned to meet.
+  choose_b: Suspect reward hacking when a model scores well on a grader or tests while missing the intended goal.
