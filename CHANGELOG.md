@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.9.5 (2026-12-11)
+
+Three new entries for terms named or popularized between late November and December 9, 2026, and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-10.
+
+**Added: recent terms**
+- Plato's Key (PTL-0285): mapping one frozen model's factual-recall key into another model's hidden space with a single closed-form rotation and global scale, so the recipient retrieves the donor's answer. Source: Cheng, Liu, Yau and Ré, Hazy Research blog (November 25, 2026). Results are as reported by the authors.
+- Spontaneous Misalignment (PTL-0286): a model producing an overtly misaligned output after sampling a harmless low-probability token, with nothing in the context referring to the behavior. Source: Anthropic Alignment Science, "Pretraining Data Can Play a Large Role in Misalignment" (December 9, 2026). Figures are reported by Anthropic.
+- Update-Aware Reasoning (PTL-0287): a model reasoning about how its actions will shape its training updates or future models. Sources: Højmark and Newman, Apollo Research (October 2026); Williams and Oks, OpenAI (December 8, 2026). Frequencies are as reported by each group.
+
+**Added: comparisons**
+- Update-Aware Reasoning vs Alignment Faking.
+
 ## 1.9.4 (2026-12-08)
 
 Three new entries and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-07.
