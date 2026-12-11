@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.9.4 (2026-12-08)
+
+Three new entries and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-07.
+
+**Added: recent terms**
+- Commitment Tuning (PTL-0282): post-training for reasoning models from question-answer pairs alone, using a loss family whose commitment parameter q moves between RLVR and answer likelihood with the reasoning treated as latent. Sources: Lin and Ie (2026), arXiv 2604.25907; Google Research blog (December 4, 2026). Results are as reported by the authors.
+
+**Added: established terms**
+- Sparse Autoencoder (PTL-0283), the dictionary-learning method used to decompose model activations into interpretable features. Source: Bricken et al. (2023), Towards Monosemanticity, Transformer Circuits Thread.
+- Rejection Sampling Fine-Tuning (PTL-0284): fine-tuning on a model's own sampled reasoning paths that reach the correct answer. Source: Yuan et al. (2023), arXiv 2308.01825.
+
+**Added: comparisons**
+- Rejection Sampling Fine-Tuning vs Best-of-N Sampling.
+
 ## 1.9.3 (2026-12-04)
 
 Two new entries for failure modes of AI agents named in November 2026, and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-03.

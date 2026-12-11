@@ -65,15 +65,15 @@ Checked on 2026-11-14 (smithery.ai/docs/build/publish). Go to smithery.ai/new, p
 |---|---|---|
 | Official MCP Registry | `mcp-publisher publish` from `mcp/server.json` (owner's registry key) | Listed since 2026-10-11 at v1.0.0. Republish to update to v1.2.0 |
 | Glama | Claim the connector page; `glama.json` at the repo root lists the maintainer | Listed (com.protologue/protologue, ownership verified, TDQS A) as of 2026-10-26 |
-| PulseMCP | Check whether it already appears from the official registry; otherwise pulsemcp.com/submit | Submissions paused; it imports from the official registry (2026-10-26). Republish there first. Not found in search 2026-11-30 |
-| MCP.so | mcp.so/submit, Remote Server tab | Submission is now paid ($39); owner decision. Not listed as of 2026-11-30 |
-| Smithery | smithery.ai/new with the endpoint URL, then Settings → Verification | To do (needs owner sign-in). Not listed as of 2026-11-30 |
+| PulseMCP | Check whether it already appears from the official registry; otherwise pulsemcp.com/submit | Submissions paused; it imports from the official registry (2026-10-26). Republish there first. Not found in search 2026-12-07 |
+| MCP.so | mcp.so/submit, Remote Server tab | Submission is now paid ($39); owner decision. Not listed as of 2026-12-07 |
+| Smithery | smithery.ai/new with the endpoint URL, then Settings → Verification | To do (needs owner sign-in). Not listed as of 2026-12-07 |
 | Claude Connectors Directory | claude.ai/directory/manage → Submit new → MCP connector | To do |
 | ChatGPT apps | platform.openai.com submission portal (needs individual or business verification) | Business verification in review since 2026-10-18 |
 | GitHub MCP Registry (VS Code, Copilot) | github.com/mcp; populated from the official MCP Registry, so republishing there is the step | Check after republish |
-| Cursor Directory | cursor.directory/mcp, "Submit" with the endpoint URL | To do (needs owner sign-in). Not listed as of 2026-11-30 |
+| Cursor Directory | cursor.directory/mcp, "Submit" with the endpoint URL | To do (needs owner sign-in). Not listed as of 2026-12-07 |
 | mcpservers.org / awesome-mcp-servers | Pull request adding one line under a Knowledge or Research section | punkpeye/awesome-mcp-servers is for installable servers only; remote list PR punkpeye/awesome-remote-mcp-servers#3067 open (2026-11-02) |
 
-Status checked 2026-11-30: a web search found no Protologue listing on Smithery, PulseMCP, MCP.so or Cursor Directory, so their rows are unchanged. The three awesome-list PRs (promptslab/Awesome-Prompt-Engineering#248, snwfdhmp/awesome-gpt-prompt-engineering#75 and punkpeye/awesome-remote-mcp-servers#3067) are all still open and unmerged; #3067 was last updated 2026-11-24.
+Status checked 2026-12-07: a web search found no Protologue listing on Smithery, PulseMCP, MCP.so or Cursor Directory, so their rows are unchanged. The three awesome-list PRs (promptslab/Awesome-Prompt-Engineering#248, snwfdhmp/awesome-gpt-prompt-engineering#75 and punkpeye/awesome-remote-mcp-servers#3067) are all still open and unmerged. #3067 still carries the `merge-conflict` label (with `endpoint-ok` and `has-connector`) and was last updated 2026-11-24; #248 and #75 have had no activity since 2026-10-27.
 
 Update this table as listings go live.

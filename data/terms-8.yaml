@@ -747,3 +747,41 @@
   added: 2026-12-04
   sources:
     - {title: "Eliciting and Mitigating Specification Satisficing in Coding Agents", authors: "Wang and Zhang", year: 2026, url: "https://arxiv.org/abs/2611.16289"}
+
+- id: commitment-tuning
+  term: Commitment Tuning
+  category: test-time
+  definition: Commitment tuning is a post-training method for reasoning models that trains on question-answer pairs without annotated rationales, using a family of losses whose single commitment parameter q moves the objective between reinforcement learning with verifiable rewards (q = 0) and the log-likelihood of the correct answer with the reasoning trace treated as latent (q = 1).
+  body: Chu-Cheng Lin and Eugene Ie of Google defined the loss family, written J_Q and built on the Tsallis q-logarithm, in a 2026 paper, and a Google Research blog post by the same authors on December 4, 2026 presented the method under the name commitment tuning. At q = 0 the loss is RLVR; at q = 1 it is the log-marginal-likelihood of the correct answer over latent reasoning trajectories, of which supervised fine-tuning maximizes a lower bound. The paper gives two estimators, GARL (Gradient-Amplified RL) and PAFT (Posterior-Attenuated Fine-Tuning), and the blog describes commitment as the training-time counterpart of inference temperature. In Google's reported experiments on Qwen 3 0.6B and 8B and Gemma 4 E4B, on FinQA, HotPotQA and MuSiQue, GRPO without prompts scored zero accuracy from a cold start; on Qwen 3 0.6B settings with q of 0.5 or less never escaped the cold start while q of 0.75 and above did, and the threshold on Qwen 3 8B was 0.85. With noisy labels, pass@1 fell by 29% relative (21.9 to 15.6) at q = 1, against at most 3% at q = 0.75. These figures are reported by the authors; the experiments cover text question answering only, and most are single runs.
+  aliases: [J_Q loss, JQ loss, commitment parameter, GARL, PAFT]
+  related: [rlvr, fine-tuning, group-relative-policy-optimization, reasoning-model, self-taught-reasoner, temperature, rejection-sampling-fine-tuning]
+  introduced: 2026
+  added: 2026-12-08
+  sources:
+    - {title: "How Fast Should a Model Commit to Supervision? Training Reasoning Models on the J_Q Loss Continuum", authors: "Lin and Ie", year: 2026, url: "https://arxiv.org/abs/2604.25907"}
+    - {title: "Commitment tuning: Training reasoning models without annotated rationales", authors: "Chu-Cheng Lin and Eugene Ie (Google Research blog)", year: 2026, url: "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales/"}
+
+- id: sparse-autoencoder
+  term: Sparse Autoencoder
+  category: optimization
+  definition: In language model interpretability, a sparse autoencoder is a model trained to reconstruct a network's internal activations through a wider hidden layer in which only a few units are active at a time, so that the activations are decomposed into many directions, called features, that are often easier to interpret than individual neurons.
+  body: Bricken et al. of Anthropic popularized the method for language models in the 2023 Transformer Circuits paper Towards Monosemanticity, describing it as a weak dictionary learning algorithm. The motivation is that many neurons are polysemantic, responding to mixtures of seemingly unrelated inputs, which the paper attributes to superposition, a hypothesized phenomenon in which a network represents more independent features than it has neurons. The autoencoder is trained on the model's activations, not on text, by minimizing the sum of a mean squared error reconstruction loss and an L1 penalty on its hidden-layer activations, and its hidden layer is overcomplete, larger than the activation vector. In the paper it was trained on just over 8 billion MLP activation vectors from a one-layer transformer with 512 MLP neurons, with dictionaries from 512 to 131,072 features, and most analysis used a run of 4,096 features. The authors note that there is no principled way yet to choose the target level of sparsity and that their interpretations may not capture every aspect of a feature's behavior. Learned features can be used to inspect or intervene on model behavior, which links the method to activation steering.
+  aliases: [SAE, SAEs, dictionary learning, sparse dictionary learning]
+  related: [activation-steering, gradient-routing, chain-of-thought-monitoring]
+  introduced: 2023
+  added: 2026-12-08
+  sources:
+    - {title: "Towards Monosemanticity: Decomposing Language Models With Dictionary Learning", authors: "Bricken et al. (Anthropic, Transformer Circuits Thread)", year: 2023, url: "https://transformer-circuits.pub/2023/monosemantic-features/"}
+
+- id: rejection-sampling-fine-tuning
+  term: Rejection Sampling Fine-Tuning
+  category: test-time
+  definition: Rejection sampling fine-tuning trains a model on its own sampled solutions that reach the correct answer; many reasoning paths are generated for each training question, incorrect ones are discarded, and the remaining, deduplicated paths are added to the fine-tuning data.
+  body: Yuan et al. of Alibaba DAMO Academy introduced it under this name, abbreviated RFT, in a 2023 paper on scaling mathematical reasoning. A supervised fine-tuned model generated 100 candidate reasoning paths per GSM8K training question at temperature 0.7; paths with wrong answers or wrong calculations were filtered out, and one path was kept for each distinct list of equations. On LLaMA-7B, accuracy on GSM8K rose from 35.9% with supervised fine-tuning to 41.7% with RFT, and to 49.3% when the rejection-sampled paths of four models were combined. The authors found that gains grew with the number of distinct reasoning paths and shrank for stronger models, with no gain for a 33B model. RFT is a single round of filtering and training, whereas the Self-Taught Reasoner repeats generation and fine-tuning over several rounds and adds rationalization for failed problems; best-of-N sampling applies the same select-the-correct idea at inference time instead of training on the results.
+  aliases: [rejection-sampling fine-tuning, rejection sampling finetuning]
+  broader: [fine-tuning]
+  related: [self-taught-reasoner, best-of-n-sampling, rlvr, reasoning-model, commitment-tuning]
+  introduced: 2023
+  added: 2026-12-08
+  sources:
+    - {title: "Scaling Relationship on Learning Mathematical Reasoning with Large Language Models", authors: "Yuan et al.", year: 2023, url: "https://arxiv.org/abs/2308.01825"}
