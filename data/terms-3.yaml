@@ -147,7 +147,7 @@
   updated: 2026-11-27
   sources:
     - {title: "Extended thinking", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"}
-    - {title: "Release notes", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/release-notes/overview"}
+    - {title: "Claude Platform release notes", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/release-notes/overview"}
 
 - id: self-taught-reasoner
   term: Self-Taught Reasoner
