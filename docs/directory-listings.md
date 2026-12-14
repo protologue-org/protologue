@@ -65,7 +65,7 @@ Checked on 2026-11-14 (smithery.ai/docs/build/publish). Go to smithery.ai/new, p
 |---|---|---|
 | Official MCP Registry | `mcp-publisher publish` from `mcp/server.json` (owner's registry key) | Listed since 2026-10-11 at v1.0.0. Republish to update to v1.2.0 |
 | Glama | Claim the connector page; `glama.json` at the repo root lists the maintainer | Listed (com.protologue/protologue, ownership verified, TDQS A) as of 2026-10-26 |
-| PulseMCP | Check whether it already appears from the official registry; otherwise pulsemcp.com/submit | Submissions paused; it imports from the official registry (2026-10-26). Republish there first. Not found in search 2026-12-07 |
+| PulseMCP | Check whether it already appears from the official registry; otherwise pulsemcp.com/submit | Submissions paused; it imports from the official registry (2026-10-26). Republish there first. Not found in search 2026-12-14 |
 | MCP.so | mcp.so/submit, Remote Server tab | Submission is now paid ($39); owner decision. Not listed as of 2026-12-14 |
 | Smithery | smithery.ai/new with the endpoint URL, then Settings → Verification | To do (needs owner sign-in). Not listed as of 2026-12-14 |
 | Claude Connectors Directory | claude.ai/directory/manage → Submit new → MCP connector | To do |
