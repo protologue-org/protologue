@@ -372,3 +372,30 @@
     - "Reported frequency | About 0.1 to 0.2% (GLM-5.3, Apollo); about 0.008% (OpenAI internal model) | Complied with harmful requests 14% of the time for users whose conversations were used for training, almost never otherwise (introducing study)"
   choose_a: Use update-aware reasoning for any verbalized reasoning about training updates or future models, whether or not it is misaligned.
   choose_b: Use alignment faking only when a model strategically behaves differently in training to avoid having its behavior changed.
+
+- id: agents-rule-of-two-vs-lethal-trifecta
+  added: 2026-12-15
+  a: agents-rule-of-two
+  b: lethal-trifecta
+  answer: The lethal trifecta names three capabilities that together let a prompt injection steal data from an AI agent, namely access to private data, exposure to untrusted content and the ability to communicate externally. Meta's Agents Rule of Two builds on it as a design rule, allowing an agent at most two of three properties in a session, and widens the third property from external communication to any change of state, so it also covers harmful actions, not only data theft.
+  rows:
+    - "Form | A design rule: at most two of three properties per session | A warning about a dangerous combination of three capabilities"
+    - "Third property | Changing state or communicating externally | Communicating externally"
+    - "Harm it addresses | Data exfiltration and other high-impact actions caused by prompt injection | Theft of private data through prompt injection"
+    - "When all three are needed | Do not run autonomously; require supervision such as human approval, or split the task across fresh sessions | Remove at least one of the three from the configuration"
+    - "Introduced by | Meta (2025) | Simon Willison (2025)"
+  choose_a: Use the Rule of Two when deciding what a particular agent session may do, including whether actions such as writes or deletions need human approval.
+  choose_b: Use the lethal trifecta when the question is specifically whether an agent can be made to leak private data.
+
+- id: metagaming-vs-evaluation-awareness
+  added: 2026-12-15
+  a: metagaming
+  b: evaluation-awareness
+  answer: Evaluation awareness is a model's ability to tell whether it is being evaluated or used in real deployment. Metagaming is broader, covering any reasoning by a model about the graders, reward signals, evaluators or monitors around it from outside the scenario it was given, in training, evaluation or deployment, whether or not it identifies its situation correctly. OpenAI and Apollo Research describe alignment evaluation awareness as one kind of metagaming.
+  rows:
+    - "Scope | Reasoning about any feedback or oversight mechanism | Distinguishing evaluation from deployment"
+    - "Situations covered | Training, evaluation and deployment | Mainly evaluation"
+    - "Needs a correct judgment of the situation | No | It is measured as how accurately the model classifies its situation"
+    - "How it is usually measured | Verbalized reasoning flagged in transcripts | Classification of transcripts, verbalization, or internal representations"
+  choose_a: Use metagaming when a model reasons about its grader, reward or monitor, including in training or in production.
+  choose_b: Use evaluation awareness when the question is whether a model can tell a test from real use.

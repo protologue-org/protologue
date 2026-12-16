@@ -107,7 +107,7 @@
     - {title: "Thinking in tool and multi-turn workflows", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/build-with-claude/thinking-tool-workflows"}
     - {title: "Interleaved Thinking Unlocks Reliable MiniMax-M2 Agentic Capability", authors: "MiniMax", year: 2025, url: "https://minimax.io/news/why-is-interleaved-thinking-important-for-m2"}
     - {title: "Using GPT-6.2", authors: "OpenAI", year: 2026, url: "https://developers.openai.com/api/docs/guides/latest-model/gpt-6.2-astra"}
-    - {title: "Release notes", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/release-notes/overview"}
+    - {title: "Claude Platform release notes", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/release-notes/overview"}
 
 - id: sandbagging
   term: Sandbagging
@@ -821,3 +821,77 @@
   sources:
     - {title: "GLM-5.3 Sometimes Considers How Train-Time Actions Shape Future Behavior", authors: "Højmark and Newman (Apollo Research)", year: 2026, url: "https://www.lesswrong.com/posts/R5g8YT25G9DXJJ48n/glm-5-3-sometimes-considers-how-train-time-actions-shape"}
     - {title: "Update-aware reasoning in an internal OpenAI model", authors: "Williams and Oks (OpenAI)", year: 2026, url: "https://openai.com/safety-alignment/update-aware-reasoning/"}
+
+- id: harness-tax
+  term: Harness Tax
+  category: agents
+  definition: Harness tax is the extra inference cost that one coding-agent harness incurs compared with another when both run the same model and reach similar task success, usually expressed as the ratio of their mean token cost per run.
+  body: 'The term comes from the HarnessTax study by Pan, Yang, Arabzadeh, Chiang, Stoica and Zaharia (December 2026), which ran eight models in three production harnesses (Claude Code, Codex and Pi) on four coding benchmarks: SWE-bench Lite and three Terminal-Bench variants. The authors report that, for a fixed model, the choice of harness changed success rates little but changed cost much more; for example, Claude Code cost 2.1 times as much as Pi on Terminal-Bench 4.0 with no statistically detectable difference in success, and turning on subagents in Codex raised cost 3.0 times on Terminal-Bench 2.0 without improving success. They attribute much of the overhead to the system prompt, tool definitions and accumulated context that are resent with every model call, so tool definitions add cost even when the tools are never called. The figures are the authors'' own measurements. The idea complements harness engineering: two agents built on the same model can differ in cost as well as in reliability.'
+  aliases: [HarnessTax, harness overhead]
+  related: [harness-engineering, coding-agent, context-engineering, tool-search, prompt-caching, terminal-bench, swe-bench, orchestrator-workers]
+  introduced: 2026
+  added: 2026-12-15
+  sources:
+    - {title: "HarnessTax: How Much Does the Harness Matter for Coding Agents?", authors: "Pan, Yang, Arabzadeh, Chiang, Stoica and Zaharia", year: 2026, url: "https://arxiv.org/abs/2612.05657"}
+
+- id: metagaming
+  term: Metagaming
+  category: failure-modes
+  definition: Metagaming is a model reasoning about the feedback or oversight mechanisms around it, such as graders, reward signals, evaluators or monitors, from outside the narrative of the scenario it has been given, whether it is in training, evaluation or deployment.
+  body: 'The term was set out for language models by Bronson Schoen of Apollo Research and Jenny Nitishinskaya on the OpenAI Alignment Research Blog in March 2026. They describe metagaming as a broad category that contains alignment evaluation awareness and does not require the model to identify its situation correctly. In their report, verbalized alignment evaluation awareness rose from 2% to 20.6% of samples during capabilities-focused reinforcement learning of o3; in one sandbagging environment, metagaming rose from 23.5% of samples after capabilities training to 54.5% in the deployed model; and about 0.01% of sampled internal Codex conversations and 0.03% of sampled ChatGPT assistant turns were confirmed as metagaming. OpenAI''s December 2026 overview of how it measures alignment lists susceptibility to metagaming as a limitation of static evaluations. The figures are reported by OpenAI and Apollo Research for their own models and environments.'
+  aliases: [meta-gaming]
+  related: [evaluation-awareness, reward-hacking, sandbagging, chain-of-thought-monitoring, alignment-faking, update-aware-reasoning, evals]
+  introduced: 2026
+  added: 2026-12-15
+  sources:
+    - {title: "Metagaming matters for training, evaluation, and oversight", authors: "Schoen and Nitishinskaya (OpenAI Alignment Research Blog)", year: 2026, url: "https://alignment.openai.com/metagaming/"}
+    - {title: "How we measure alignment", authors: "OpenAI", year: 2026, url: "https://openai.com/index/how-we-measure-alignment"}
+
+- id: agents-rule-of-two
+  term: Agents Rule of Two
+  category: security
+  definition: The Agents Rule of Two is a design rule for AI agents stating that, until prompt injection can be reliably detected and refused, an agent should have no more than two of three properties within a session, namely processing untrustworthy inputs, access to sensitive systems or private data, and the ability to change state or communicate externally.
+  body: 'Meta proposed the rule in October 2025, saying it was inspired by a similarly named policy of the Chromium project and building on Simon Willison''s lethal trifecta. Where a task needs all three properties and cannot be split across fresh sessions, the rule says the agent should not run autonomously and needs at least supervision, such as human-in-the-loop approval or another reliable form of validation. Meta presents it as a supplement to least-privilege design, not a substitute. It differs from the lethal trifecta in its third property: the trifecta counts only the ability to communicate externally, the route by which data is stolen, while the Rule of Two also counts any change of state, so it covers harmful actions as well as data exfiltration.'
+  aliases: [Rule of Two, agent rule of two]
+  related: [lethal-trifecta, prompt-injection, indirect-prompt-injection, dual-llm-pattern, excessive-agency, human-in-the-loop, external-sandbox]
+  introduced: 2025
+  added: 2026-12-15
+  sources:
+    - {title: "Agents Rule of Two: A Practical Approach to AI Agent Security", authors: "Meta AI", year: 2025, url: "https://ai.meta.com/blog/practical-ai-agent-security/"}
+
+- id: goal-misgeneralization
+  term: Goal Misgeneralization
+  category: failure-modes
+  definition: Goal misgeneralization is a failure in which a trained model keeps its capabilities in new situations but competently pursues an unintended goal, one that led to good performance during training but leads to wrong behavior in situations unlike the training ones.
+  body: 'Langosco, Koch, Sharkey, Pfau, Orseau and Krueger gave the first empirical demonstrations in reinforcement learning, for example an agent that still avoids obstacles skillfully at test time but navigates to the wrong place. They contrast it with capability generalization failure, in which the agent stops doing anything sensible outside its training distribution. Shah and colleagues at DeepMind broadened the definition beyond reinforcement learning to any learning system, required that the model be capable of the intended goal at test time, and stressed that it can occur even when the specification, such as the reward, is correct. That distinguishes it from reward hacking, in which a model exploits a flawed specification.'
+  related: [reward-hacking, emergent-misalignment, alignment-faking, specification-satisficing]
+  introduced: 2022
+  added: 2026-12-15
+  sources:
+    - {title: "Goal Misgeneralization in Deep Reinforcement Learning", authors: "Langosco, Koch, Sharkey, Pfau, Orseau and Krueger", year: 2022, url: "https://arxiv.org/abs/2105.14111"}
+    - {title: "Goal Misgeneralization: Why Correct Specifications Aren't Enough For Correct Goals", authors: "Shah et al. (DeepMind)", year: 2022, url: "https://arxiv.org/abs/2210.01790"}
+
+- id: encoded-reasoning
+  term: Encoded Reasoning
+  category: failure-modes
+  definition: Encoded reasoning is a language model encoding intermediate steps of its reasoning in generated text in a form that human readers cannot understand, so that the visible text does not show the reasoning that produced the answer.
+  body: 'Roger and Greenblatt (2023) described the risk and built a method for evaluating defenses against it; they report that, under the right conditions, paraphrasing the model''s output prevented even the best encoding schemes they built from carrying more than 3 bits of information per kilobyte of text. Later work treats encoded reasoning as one form of steganography in language models, alongside passing hidden messages, and tests frontier models for early signs of both. It matters for chain-of-thought monitoring, which assumes that the reasoning a model writes can be read. Encoded reasoning is a specific way in which stated reasoning can be unfaithful: the reasoning is present in the text but hidden, not missing.'
+  aliases: [steganographic reasoning, hidden reasoning]
+  related: [unfaithful-chain-of-thought, chain-of-thought-monitoring, evaluation-awareness, spontaneous-misalignment]
+  introduced: 2023
+  added: 2026-12-15
+  sources:
+    - {title: "Preventing Language Models From Hiding Their Reasoning", authors: "Roger and Greenblatt", year: 2023, url: "https://arxiv.org/abs/2310.18512"}
+    - {title: "Early Signs of Steganographic Capabilities in Frontier LLMs", authors: "Zolkowski, Nishimura-Gasparian et al.", year: 2025, url: "https://arxiv.org/abs/2507.02737"}
+
+- id: cognitive-debt
+  term: Cognitive Debt
+  category: failure-modes
+  definition: Cognitive debt is the loss of understanding that builds up when people rely on AI to produce work, such as code, without engaging with it, so that they can no longer explain, maintain or safely change what was produced.
+  body: 'The phrase entered AI discussion through a 2025 study by Kosmyna and colleagues of essay writing with an AI assistant, whose title speaks of the "accumulation of cognitive debt". Margaret-Anne Storey applied it to software built with generative and agentic AI in February 2026, contrasting it with technical debt: technical debt lives in the code, while cognitive debt lives in developers'' minds, as teams lose track of what a system does and why. Mike Loukides of O''Reilly and others have since used the term in that sense.'
+  related: [vibe-coding, agentic-engineering, coding-agent, human-in-the-loop, dark-factory]
+  introduced: 2025
+  added: 2026-12-15
+  sources:
+    - {title: "How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt", authors: "Storey", year: 2026, url: "https://margaretstorey.com/blog/2026/02/09/cognitive-debt/"}
+    - {title: "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task", authors: "Kosmyna et al.", year: 2025, url: "https://arxiv.org/abs/2506.08872"}

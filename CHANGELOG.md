@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.9.6 (2026-12-15)
+
+Six new entries, two comparison pages and a tool-use update. Every source added in this release was opened and checked against its title and authors on 2026-12-14.
+
+**Added: recent terms**
+- Harness Tax (PTL-0288): the extra inference cost one coding-agent harness incurs over another running the same model at similar success. Source: Pan, Yang, Arabzadeh, Chiang, Stoica and Zaharia (2026), arXiv 2612.05657. Figures are the authors' measurements.
+- Metagaming (PTL-0289): a model reasoning about its graders, reward signals, evaluators or monitors from outside the scenario it was given. Sources: Schoen and Nitishinskaya, OpenAI Alignment Research Blog (March 2026); OpenAI, "How we measure alignment" (December 3, 2026). Figures are reported by OpenAI and Apollo Research.
+
+**Added: established terms**
+- Agents Rule of Two (PTL-0290): Meta's rule that an agent should have at most two of untrusted input, sensitive access, and the ability to change state or communicate externally in one session. Source: Meta AI (2025).
+- Goal Misgeneralization (PTL-0291): a model that keeps its capabilities in new situations but competently pursues an unintended goal. Sources: Langosco et al. (2022), arXiv 2105.14111; Shah et al. (2022), arXiv 2210.01790.
+- Encoded Reasoning (PTL-0292): reasoning hidden in generated text in a form people cannot read. Sources: Roger and Greenblatt (2023), arXiv 2310.18512; Zolkowski, Nishimura-Gasparian et al. (2025), arXiv 2507.02737.
+- Cognitive Debt (PTL-0293): the loss of understanding that builds up when people rely on AI to produce work without engaging with it. Sources: Storey (2026); Kosmyna et al. (2025), arXiv 2506.08872.
+
+**Added: comparisons**
+- Agents Rule of Two vs Lethal Trifecta.
+- Metagaming vs Evaluation Awareness.
+
+**Updated**
+- Function Calling: notes async tools on the Claude Messages API (December 9, 2026), citing the Claude Platform release notes.
+
+**Corrected**
+- The Anthropic "Building effective agents" source now uses the page's current title, "Building effective AI agents", and the Anthropic release-notes source is now titled "Claude Platform release notes". The URLs did not change.
+
 ## 1.9.5 (2026-12-11)
 
 Three new entries for terms named or popularized between late November and December 9, 2026, and one comparison page. Every source added in this release was opened and checked against its title and authors on 2026-12-10.
