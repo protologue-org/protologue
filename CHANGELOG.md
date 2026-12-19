@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.7 (2026-12-19)
+
+One new entry for a term that drew wide attention in December 2026. Every source added in this release was opened and checked against its title and authors on 2026-12-18.
+
+**Added: recent terms**
+- Neuralese (PTL-0294): communication or reasoning by AI models in learned numerical representations instead of human-readable text. Sources: Andreas, Dragan and Klein (2017), "Translating Neuralese", ACL 2017; Hao et al. (2024), arXiv 2412.06769; Axios (December 8, 2026), on Microsoft president Brad Smith's warning. The claim that agents are beginning to communicate this way is Microsoft's, as reported by Axios.
+
 ## 1.9.6 (2026-12-15)
 
 Six new entries, two comparison pages and a tool-use update. Every source added in this release was opened and checked against its title and authors on 2026-12-14.
