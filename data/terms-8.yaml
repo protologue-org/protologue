@@ -895,3 +895,16 @@
   sources:
     - {title: "How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt", authors: "Storey", year: 2026, url: "https://margaretstorey.com/blog/2026/02/09/cognitive-debt/"}
     - {title: "Your Brain on ChatGPT: Accumulation of Cognitive Debt when Using an AI Assistant for Essay Writing Task", authors: "Kosmyna et al.", year: 2025, url: "https://arxiv.org/abs/2506.08872"}
+
+- id: neuralese
+  term: Neuralese
+  category: failure-modes
+  definition: Neuralese is communication or reasoning by AI models in learned numerical representations, such as vectors of real numbers, instead of human-readable text, so that people cannot directly read what is being passed between agents or between steps of a model's reasoning.
+  body: 'Jacob Andreas, Anca Dragan and Dan Klein used the name in 2017 for the protocol of unstructured real-valued vectors through which agents trained together with a differentiable communication channel exchange messages, an artificial language they said "we might call neuralese". Their paper proposes translating such messages into natural language without parallel data, by treating a message and a sentence as equivalent when they induce the same beliefs about the world in a listener, and evaluates this on reference games and a driving game. Later work on reasoning in continuous latent space, such as Coconut (Hao et al., 2024), feeds a model''s last hidden state back as a "continuous thought" instead of decoding it into tokens; the term is now also applied to this kind of latent reasoning. Neuralese drew wide attention in December 2026, when news outlets reported a warning by Microsoft president Brad Smith that AI agents were beginning to communicate in it. Axios noted that he did not say which agents or how widespread this was. The concern for oversight is the same as for encoded reasoning and for chain-of-thought monitoring generally: monitoring assumes the reasoning or messages can be read, and neuralese is not text at all.'
+  related: [encoded-reasoning, chain-of-thought-monitoring, unfaithful-chain-of-thought, multi-agent-system, looped-transformer, chain-of-thought]
+  introduced: 2017
+  added: 2026-12-19
+  sources:
+    - {title: "Translating Neuralese", authors: "Andreas, Dragan and Klein", year: 2017, url: "https://aclanthology.org/P17-1022/"}
+    - {title: "Training Large Language Models to Reason in a Continuous Latent Space", authors: "Hao, Sukhbaatar, Su, Li, Hu, Weston and Tian", year: 2024, url: "https://arxiv.org/abs/2412.06769"}
+    - {title: "What to know about neuralese, the secret language only AI understands", authors: "Scribner (Axios)", year: 2026, url: "https://www.axios.com/2026/12/08/neuralese-ai-agents-language-msft"}
