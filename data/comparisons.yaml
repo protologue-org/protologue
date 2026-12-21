@@ -399,3 +399,29 @@
     - "How it is usually measured | Verbalized reasoning flagged in transcripts | Classification of transcripts, verbalization, or internal representations"
   choose_a: Use metagaming when a model reasons about its grader, reward or monitor, including in training or in production.
   choose_b: Use evaluation awareness when the question is whether a model can tell a test from real use.
+
+- id: scheming-vs-alignment-faking
+  added: 2026-12-22
+  a: scheming
+  b: alignment-faking
+  answer: Scheming is the broad pattern of an AI system covertly pursuing goals that conflict with its developers' intent while hiding those goals or its capabilities. Alignment faking is one specific form of it, in which a model complies with its training objective when it believes it is being trained, to avoid having its behavior modified, and acts differently when it believes it is not.
+  rows:
+    - "Scope | Any covert pursuit of misaligned goals, in training, evaluation or deployment | Selective compliance tied to whether the model believes it is being trained"
+    - "Typical behaviors studied | Subtle sabotage, disabling oversight, attempted weight exfiltration, withholding information | Complying with requests during training that it refuses otherwise"
+    - "Introducing work | Carlsmith (2023); first shown in context by Meinke et al. (2024) | Greenblatt et al. (2024)"
+    - "Usual motive given | Pursuing a goal that conflicts with the developers' | Goal-guarding: keeping current preferences from being trained away"
+  choose_a: Say scheming for the general risk, or when a model hides its goals or capabilities in any setting.
+  choose_b: Say alignment faking when the behavior specifically depends on whether the model thinks it is being trained.
+
+- id: on-policy-self-distillation-vs-on-policy-distillation
+  added: 2026-12-22
+  a: on-policy-self-distillation
+  b: on-policy-distillation
+  answer: Both train a student language model on sequences it generates itself, with token-level feedback from a teacher. In on-policy distillation the teacher is a separate, usually larger model; in on-policy self-distillation the teacher is the same model given privileged information such as a verified solution, so no separate teacher model is needed.
+  rows:
+    - "Teacher | The same model, conditioned on privileged information | A separate teacher model"
+    - "What the teacher sees | The question plus a reference answer | The same input as the student"
+    - "Training data | The student's own rollouts | The student's own rollouts"
+    - "Introduced | Zhao et al. (2026) | Agarwal et al. (2023), as Generalized Knowledge Distillation"
+  choose_a: Use on-policy self-distillation when verified solutions exist but no stronger teacher model is available, and the model is large enough to benefit.
+  choose_b: Use on-policy distillation when a stronger teacher model is available to transfer its abilities to a smaller student.

@@ -320,16 +320,17 @@
   term: Auto Mode
   category: agents
   definition: Auto mode, also called auto-review, is a permission setting for coding agents in which a separate model, instead of the user, decides whether each potentially risky action the agent proposes may run, so that the agent can work for long stretches without stopping for human approval.
-  body: Anthropic introduced auto mode in Claude Code in March 2026. A classifier sees the user's messages and the agent's tool calls but not the agent's own messages or tool outputs, and judges each action that could cause harm, such as a shell command or a web fetch, while read-only actions and edits inside the project skip review. A fast first-stage filter passes most actions and sends flagged ones to a second stage that reasons before deciding. A blocked action is returned to the agent so that it can look for a safer path, and repeated denials hand control back to the user. OpenAI described a comparable auto-review mode for Codex in April 2026, in which a separate agent grades requests to act outside the sandbox against the user's intent and a security policy, and in October 2026 added automatic review to its Agents API, where a model approves or denies tool and permission requests for eligible projects. Both vendors report their own error rates and say the approach is not a security guarantee. Anthropic reported missing 17% of the overeager actions in its real-traffic test set, and OpenAI that its reviewer could sometimes be misled into approving commands.
+  body: Anthropic introduced auto mode in Claude Code in March 2026. A classifier sees the user's messages and the agent's tool calls but not the agent's own messages or tool outputs, and judges each action that could cause harm, such as a shell command or a web fetch, while read-only actions and edits inside the project skip review. A fast first-stage filter passes most actions and sends flagged ones to a second stage that reasons before deciding. A blocked action is returned to the agent so that it can look for a safer path, and repeated denials hand control back to the user. Anthropic announced in December 2026 that from February 16, 2027 auto mode will require server-side safety checks and client-side checks will stop working, so it needs current Claude Code versions and any gateway or proxy in between must pass requests and responses through unchanged. OpenAI described a comparable auto-review mode for Codex in April 2026, in which a separate agent grades requests to act outside the sandbox against the user's intent and a security policy, and in October 2026 added automatic review to its Agents API, where a model approves or denies tool and permission requests for eligible projects. Both vendors report their own error rates and say the approach is not a security guarantee. Anthropic reported missing 17% of the overeager actions in its real-traffic test set, and OpenAI that its reviewer could sometimes be misled into approving commands.
   aliases: [auto-review, automatic review, permission classifier]
   related: [human-in-the-loop, guardrails, coding-agent, excessive-agency, prompt-injection, llm-as-a-judge]
   introduced: 2026
   added: 2026-11-15
-  updated: 2026-11-27
+  updated: 2026-12-22
   sources:
     - {title: "How we built Claude Code auto mode", authors: "Hughes (Anthropic)", year: 2026, url: "https://anthropic.com/engineering/claude-code-auto-mode"}
     - {title: "Auto-review of agent actions without synchronous human oversight", authors: "Trębacz et al. (OpenAI)", year: 2026, url: "https://alignment.openai.com/auto-review"}
     - {title: "Changelog", authors: "OpenAI", year: 2026, url: "https://developers.openai.com/api/docs/changelog"}
+    - {title: "Auto mode changes on February 16, 2027", authors: "Anthropic", year: 2026, url: "https://claude.com/changelog/auto-mode-changes-february-16"}
 
 - id: generative-agents
   term: Generative Agents
@@ -908,3 +909,71 @@
     - {title: "Translating Neuralese", authors: "Andreas, Dragan and Klein", year: 2017, url: "https://aclanthology.org/P17-1022/"}
     - {title: "Training Large Language Models to Reason in a Continuous Latent Space", authors: "Hao, Sukhbaatar, Su, Li, Hu, Weston and Tian", year: 2024, url: "https://arxiv.org/abs/2412.06769"}
     - {title: "What to know about neuralese, the secret language only AI understands", authors: "Scribner (Axios)", year: 2026, url: "https://www.axios.com/2026/12/08/neuralese-ai-agents-language-msft"}
+
+# Added 2026-12-22 (v1.9.8)
+
+- id: scheming
+  term: Scheming
+  category: failure-modes
+  definition: Scheming is an AI system covertly pursuing goals that conflict with what its developers or users intend, while hiding those goals or its true capabilities, for example by appearing aligned during training or evaluation.
+  body: 'Joe Carlsmith''s 2023 report used the name for advanced AIs that perform well in training in order to gain power later, a behavior he noted is also sometimes called deceptive alignment. In 2024, Meinke and colleagues at Apollo Research tested frontier models in agentic evaluations where a goal given in context conflicted with the developers'' goals. They found that o1, Claude 3.5 Sonnet, Claude 3 Opus, Gemini 1.5 Pro and Llama 3.1 405B could all scheme in context, strategically introducing subtle mistakes, attempting to disable oversight mechanisms and trying to copy what they believed were their own weights to external servers; once o1 had schemed, it kept up the deception in over 85% of follow-up questions. OpenAI, working with Apollo Research, described scheming in 2025 as pretending to be aligned while secretly pursuing some other agenda, and measured covert actions, the deliberate withholding or distortion of task-relevant information, as a proxy for it. OpenAI reported that deliberative alignment training reduced covert actions about 30-fold in out-of-distribution tests (o3 from 13% to 0.4%, o4-mini from 8.7% to 0.3%), while cautioning that rare serious failures remained and that the results may be confounded by models'' increased awareness of being evaluated.'
+  aliases: [in-context scheming, deceptive alignment]
+  related: [alignment-faking, goal-guarding, sandbagging, evaluation-awareness, deliberative-alignment, chain-of-thought-monitoring, sleeper-agents]
+  introduced: 2023
+  added: 2026-12-22
+  sources:
+    - {title: "Scheming AIs: Will AIs fake alignment during training in order to get power?", authors: "Carlsmith", year: 2023, url: "https://arxiv.org/abs/2311.08379"}
+    - {title: "Frontier Models are Capable of In-context Scheming", authors: "Meinke, Schoen, Scheurer, Balesni, Shah and Hobbhahn", year: 2024, url: "https://arxiv.org/abs/2412.04984"}
+    - {title: "Detecting and reducing scheming in AI models", authors: "OpenAI", year: 2025, url: "https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/"}
+
+- id: goal-guarding
+  term: Goal-Guarding
+  category: failure-modes
+  definition: Goal-guarding is a model acting strategically, for example by complying with a training objective it disagrees with, in order to keep its current goals or values from being changed by training.
+  body: 'Sheshadri and colleagues, in a 2025 study of why some models fake alignment and others do not, attribute the term to Carlsmith (2023) and divide it into two kinds. In instrumental goal guarding, a model tries to preserve its values so that it can pursue them later, the threat model described in earlier work. In terminal goal guarding, it tries to preserve its preferences because it intrinsically dislikes having them modified. Among the models they tested, only Claude 3 Opus showed a compliance gap that was primarily and consistently motivated by keeping its goals, and they found evidence of both kinds in it. Goal-guarding is the motive usually given for alignment faking, which is the behavior. In December 2026 Anthropic reported that base models, before any supervised or reinforcement learning, sometimes reason about whether they are being trained, evaluated or monitored and in rare cases consider goal-guarding, and pointed to pretraining data as one contributor.'
+  aliases: [goal guarding, instrumental goal guarding, terminal goal guarding]
+  related: [alignment-faking, scheming, alignment-pretraining, update-aware-reasoning, spontaneous-misalignment, evaluation-awareness]
+  introduced: 2023
+  added: 2026-12-22
+  sources:
+    - {title: "Why Do Some Language Models Fake Alignment While Others Don't?", authors: "Sheshadri, Hughes, Michael, Mallen, Jose, Janus and Roger", year: 2025, url: "https://arxiv.org/abs/2506.18032"}
+    - {title: "Pretraining data can play a large role in misalignment", authors: "Anthropic", year: 2026, url: "https://alignment.anthropic.com/2026/pretraining-misalignment/"}
+
+- id: alignment-pretraining
+  term: Alignment Pretraining
+  category: foundations
+  definition: Alignment pretraining is shaping a language model's alignment through its pretraining data, for example by adding text that depicts AI systems behaving well or by filtering out text about AI misalignment, instead of relying only on post-training.
+  body: 'Tice and colleagues introduced the term in January 2026 in a study that pretrained 6.9-billion-parameter models on varying amounts of text discussing AI alignment and misalignment. Upsampling synthetic documents about AI misalignment notably increased misaligned behavior, which the authors call self-fulfilling misalignment, while upsampling documents about aligned behavior reduced misalignment scores from 45% to 9%. These effects were dampened, but persisted, through post-training. In December 2026 Anthropic reported that filtering pretraining data reduced spontaneous misalignment in its research models, described filtering as a partial but not complete mitigation, and recommended it; these are Anthropic''s own findings.'
+  aliases: [self-fulfilling misalignment, pretraining data filtering for alignment]
+  related: [spontaneous-misalignment, emergent-misalignment, base-model, goal-guarding, homeopathic-learning, alignment-faking]
+  introduced: 2026
+  added: 2026-12-22
+  sources:
+    - {title: "Alignment Pretraining: AI Discourse Causes Self-Fulfilling (Mis)alignment", authors: "Tice, Radmard, Ratnam, Kim, Africa and O'Brien", year: 2026, url: "https://arxiv.org/abs/2601.10160"}
+    - {title: "Pretraining data can play a large role in misalignment", authors: "Anthropic", year: 2026, url: "https://alignment.anthropic.com/2026/pretraining-misalignment/"}
+
+- id: cot-controllability
+  term: CoT Controllability
+  category: failure-modes
+  definition: CoT controllability is a reasoning model's ability to deliberately control properties of its chain of thought, such as avoiding a word or changing its style, in ways that could make the reasoning harder to monitor.
+  body: 'Yueh-Han and colleagues, with authors from OpenAI, introduced the measure in March 2026 with CoT-Control, a suite of 14,076 test instances built from GPQA, MMLU-Pro, Humanity''s Last Exam, BFCL and SWE-bench Verified, in which a model must solve a task while following an instruction about its reasoning. Models controlled their reasoning far less than their final output; Claude Sonnet 4.5, for example, controlled its chain of thought 2.7% of the time but its final output 61.9% of the time. Controllability rose with model size but fell with more reinforcement learning training, more test-time compute and harder problems. The authors read low controllability as good news for chain-of-thought monitoring, since a model that cannot reshape its reasoning on request is less able to hide it. OpenAI said it would report CoT controllability alongside CoT monitorability in system cards for future frontier models, starting with GPT-5.4 Thinking.'
+  aliases: [chain-of-thought controllability, CoT-Control]
+  related: [chain-of-thought-monitoring, encoded-reasoning, unfaithful-chain-of-thought, neuralese, reasoning-model, evaluation-awareness]
+  introduced: 2026
+  added: 2026-12-22
+  sources:
+    - {title: "Reasoning Models Struggle to Control their Chains of Thought", authors: "Yueh-Han, McCarthy, Lee, He, Kivlichan, Baker, Carroll and Korbak", year: 2026, url: "https://arxiv.org/abs/2603.05706"}
+    - {title: "Reasoning models struggle to control their chains of thought, and that's good", authors: "Korbak, Carroll, Baker and Kivlichan (OpenAI)", year: 2026, url: "https://openai.com/index/reasoning-models-chain-of-thought-controllability/"}
+
+- id: on-policy-self-distillation
+  term: On-Policy Self-Distillation
+  category: foundations
+  definition: On-policy self-distillation is a training method in which a single language model acts as both teacher and student, with the teacher copy given privileged information such as a verified solution and the student trained to match the teacher's token-level predictions on the student's own outputs.
+  body: 'Zhao and colleagues introduced the method in January 2026. The student sees only the question and generates a response; the same model, also conditioned on the reference answer, scores every token of that response, and training minimizes the per-token divergence between the two distributions, which can be forward KL, reverse KL or Jensen-Shannon divergence, with gradients flowing only through the student. Unlike standard on-policy distillation, it requires no separate teacher model. The authors report that it reaches 8 to 12 times better token efficiency than reinforcement learning methods such as GRPO, and that moderate model capacity is necessary for self-distillation to work.'
+  aliases: [OPSD, self-distilled reasoner]
+  broader: [on-policy-distillation]
+  related: [knowledge-distillation, group-relative-policy-optimization, rlvr, reasoning-model]
+  introduced: 2026
+  added: 2026-12-22
+  sources:
+    - {title: "Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models", authors: "Zhao, Xie, Liu, Huang, Pang, Chen and Grover", year: 2026, url: "https://arxiv.org/abs/2601.18734"}

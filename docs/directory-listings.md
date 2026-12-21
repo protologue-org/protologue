@@ -74,6 +74,6 @@ Checked on 2026-11-14 (smithery.ai/docs/build/publish). Go to smithery.ai/new, p
 | Cursor Directory | cursor.directory/mcp, "Submit" with the endpoint URL | To do (needs owner sign-in). Not listed as of 2026-12-14 |
 | mcpservers.org / awesome-mcp-servers | Pull request adding one line under a Knowledge or Research section | punkpeye/awesome-mcp-servers is for installable servers only; remote list PR punkpeye/awesome-remote-mcp-servers#3067 open (2026-11-02) |
 
-Status checked 2026-12-14: a web search found no Protologue listing on Smithery, PulseMCP, MCP.so or Cursor Directory, so their rows are unchanged. The three awesome-list PRs (promptslab/Awesome-Prompt-Engineering#248, snwfdhmp/awesome-gpt-prompt-engineering#75 and punkpeye/awesome-remote-mcp-servers#3067) are all still open and unmerged. #3067 still carries the `merge-conflict` label (with `endpoint-ok` and `has-connector`) and was last updated 2026-11-24; #248 and #75 have had no activity since 2026-10-27.
+Status checked 2026-12-21 (unchanged since 2026-12-14): a web search found no Protologue listing on Smithery, PulseMCP, MCP.so or Cursor Directory, so their rows are unchanged. The three awesome-list PRs (promptslab/Awesome-Prompt-Engineering#248, snwfdhmp/awesome-gpt-prompt-engineering#75 and punkpeye/awesome-remote-mcp-servers#3067) are all still open and unmerged. #3067 still carries the `merge-conflict` label (with `endpoint-ok` and `has-connector`) and was last updated 2026-11-24; #248 and #75 have had no activity since 2026-10-27.
 
 Update this table as listings go live.
