@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.9.8 (2026-12-22)
+
+Five new entries, two comparison pages and an auto mode update. Every source added in this release was opened and checked against its title and authors on 2026-12-21.
+
+**Added: recent terms**
+- Goal-Guarding (PTL-0296): a model acting strategically, for example by complying with training it disagrees with, to keep its goals or values from being changed. Sources: Sheshadri et al. (2025), arXiv 2506.18032; Anthropic, "Pretraining data can play a large role in misalignment" (December 9, 2026). The base-model findings are Anthropic's own.
+- Alignment Pretraining (PTL-0297): shaping a model's alignment through its pretraining data instead of only through post-training. Sources: Tice et al. (2026), arXiv 2601.10160; Anthropic (December 9, 2026). The filtering results are Anthropic's own.
+- CoT Controllability (PTL-0298): a reasoning model's ability to deliberately control its chain of thought in ways that could make it harder to monitor. Sources: Yueh-Han et al. (2026), arXiv 2603.05706; OpenAI (March 5, 2026).
+
+**Added: established terms**
+- Scheming (PTL-0295): an AI system covertly pursuing goals that conflict with its developers' intent while hiding them. Sources: Carlsmith (2023), arXiv 2311.08379; Meinke et al. (2024), arXiv 2412.04984; OpenAI (September 2025). The covert-action reduction figures are OpenAI's.
+- On-Policy Self-Distillation (PTL-0299): one model acting as both teacher, given a verified solution, and student. Source: Zhao et al. (2026), arXiv 2601.18734. The token-efficiency figures are the authors'.
+
+**Added: comparisons**
+- Scheming vs Alignment Faking.
+- On-Policy Self-Distillation vs On-Policy Distillation.
+
+**Updated**
+- Auto Mode: from February 16, 2027 Claude Code's auto mode requires server-side safety checks, citing Anthropic's changelog of December 18, 2026.
+
 ## 1.9.7 (2026-12-19)
 
 One new entry for a term that drew wide attention in December 2026. Every source added in this release was opened and checked against its title and authors on 2026-12-18.
