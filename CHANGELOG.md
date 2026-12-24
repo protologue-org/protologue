@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.9 (2026-12-25)
+
+One new entry for a term defined in December 2026. Its source was opened and checked against its title and authors on 2026-12-24.
+
+**Added: recent terms**
+- Over-Engineering (PTL-0300): a coding agent producing a patch with changes beyond the minimal set needed to resolve its task. Source: Desai, Wu and Sengamedu (2026), arXiv 2612.04613. The prevalence and prompt-intervention figures are the authors' own.
+
 ## 1.9.8 (2026-12-22)
 
 Five new entries, two comparison pages and an auto mode update. Every source added in this release was opened and checked against its title and authors on 2026-12-21.
