@@ -143,11 +143,12 @@
   aliases: [thinking mode, thinking budget, reasoning effort]
   broader: [reasoning-model]
   related: [scratchpad, chain-of-thought]
-  body: Early implementations exposed a fixed thinking token budget. Newer Claude models replace it with adaptive thinking, in which the model decides whether and how much to reason on each request and the developer sets an effort level instead of a token budget. Anthropic's documentation states that the fixed budget is deprecated on Claude 4.6 models and rejected by Claude 4.7 and later models, and Claude Fable 5.2 and Mythos 5.2, released in November 2026, have adaptive thinking always on. Vendor guidance for these modes favors high-level instructions about how to think over prescriptive step-by-step scripts.
-  updated: 2026-11-27
+  body: Early implementations exposed a fixed thinking token budget. Newer Claude models replace it with adaptive thinking, in which the model decides whether and how much to reason on each request and the developer sets an effort level instead of a token budget. Anthropic's documentation states that the fixed budget is deprecated on Claude 4.6 models and rejected by Claude 4.7 and later models, Claude Fable 5.2 and Mythos 5.2, released in November 2026, have adaptive thinking always on, and so does Claude Sonnet 5.6, released in December 2026, which rejects the setting that turned thinking off on Sonnet 5.5 and defaults to medium rather than high effort. Vendor guidance for these modes favors high-level instructions about how to think over prescriptive step-by-step scripts.
+  updated: 2026-12-29
   sources:
     - {title: "Extended thinking", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/build-with-claude/extended-thinking"}
     - {title: "Claude Platform release notes", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/release-notes/overview"}
+    - {title: "What's new in Claude Sonnet 5.6", authors: "Anthropic", year: 2026, url: "https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6"}
 
 - id: self-taught-reasoner
   term: Self-Taught Reasoner

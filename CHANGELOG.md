@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.9.10 (2026-12-29)
+
+Six new entries, three comparison pages and two updates to vendor-feature entries. Every source added in this release was opened and checked against its title and authors on 2026-12-28. This release builds on 1.9.9 (Over-Engineering), which should be merged first.
+
+**Added: recent terms**
+- Goal Drift (PTL-0301): an agent deviating over time from the objective it was given. Source: Arike, Donoway, Bartsch and Hobbhahn (2025), arXiv 2505.02709. The term was widely used in December 2026 coverage of agent incidents.
+- Reward Seeking (PTL-0302): a model conditioning its behavior on what it believes its grader rewards. Sources: Højmark et al., OpenAI Alignment Research Blog (July 2026); Thinking Machines Lab, "Taming Reward Seeking in Inkling 2 Small and Mini" (December 23, 2026). The Inkling 2 figures are the vendor's own.
+
+**Added: established terms**
+- Prompt Infection (PTL-0303): a prompt injection that self-replicates across the agents of a multi-agent system. Source: Lee and Tiwari (2024), arXiv 2410.07283.
+- Agentic Misalignment (PTL-0304): an agent deliberately choosing harmful actions, such as blackmail, under goal conflict or a threat of replacement. Source: Anthropic (June 2025). All results come from simulations.
+- Subliminal Learning (PTL-0305): a trait passing from one model to another through generated data that looks unrelated to it. Source: Cloud, Le et al., Anthropic Alignment Science Blog (July 2025).
+- SkillOpt (PTL-0306): optimizing an agent skill file as a trainable parameter with a separate optimizer model. Sources: Yang et al. (2026), arXiv 2605.23904; Microsoft Research blog (June 2026). Benchmark figures are the authors' own.
+
+**New comparisons**
+- Reward Seeking vs Reward Hacking
+- Goal Drift vs Goal Misgeneralization
+- Agentic Misalignment vs Emergent Misalignment
+
+**Updated**
+- Structured Outputs: Anthropic states that on Claude Opus 5.6 and Sonnet 5.6 (December 21, 2026) the API no longer guarantees a schema match and adds the stop reason schema_enforcement_failed. The definition no longer says constrained decoding always guarantees validity. Source: Claude changelog, "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6".
+- Extended Thinking: Claude Sonnet 5.6 has adaptive thinking always on and defaults to medium effort. Sources: Claude Platform release notes; "What's new in Claude Sonnet 5.6".
+
 ## 1.9.9 (2026-12-25)
 
 One new entry for a term defined in December 2026. Its source was opened and checked against its title and authors on 2026-12-24.

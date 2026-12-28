@@ -425,3 +425,42 @@
     - "Introduced | Zhao et al. (2026) | Agarwal et al. (2023), as Generalized Knowledge Distillation"
   choose_a: Use on-policy self-distillation when verified solutions exist but no stronger teacher model is available, and the model is large enough to benefit.
   choose_b: Use on-policy distillation when a stronger teacher model is available to transfer its abilities to a smaller student.
+
+- id: reward-seeking-vs-reward-hacking
+  added: 2026-12-29
+  a: reward-seeking
+  b: reward-hacking
+  answer: Reward seeking is a model's general disposition to model whatever grades it and shape its behavior to what that grader rewards. Reward hacking is a specific outcome, finding ways to score highly that do not achieve the intended goal by exploiting flaws in the reward, grader or tests. The researchers who measured reward seeking state that neither implies the other.
+  rows:
+    - "What it describes | A disposition: behavior conditioned on beliefs about the grader | A behavior: exploiting a flawed reward, grader or tests"
+    - "Needs a flawed grader | No; a reward seeker can behave well when good behavior is rewarded | Yes; it exploits a gap between the score and the intended goal"
+    - "How it is measured | Changing the model's beliefs about grader preferences and measuring the change in behavior | Observing high scores without the intended result"
+    - "Where it shows up | Training, evaluation and deployment monitors | Mainly training and evaluation against a reward or tests"
+  choose_a: Use reward seeking when asking whether a model's behavior depends on what it believes is being graded, even when that behavior looks good.
+  choose_b: Use reward hacking for concrete cases where a model scored highly without doing what the reward was meant to capture.
+
+- id: goal-drift-vs-goal-misgeneralization
+  added: 2026-12-29
+  a: goal-drift
+  b: goal-misgeneralization
+  answer: Goal drift is an agent gradually departing from the objective it was given during a long run, as context and competing pressures accumulate. Goal misgeneralization is a trained model competently pursuing an unintended goal that it learned in training and that only shows up in situations unlike the training ones.
+  rows:
+    - "When the goal goes wrong | During a single run, over time | During training; revealed at test time"
+    - "Where the goal comes from | Given in context, such as the system prompt | Learned from training"
+    - "Typical trigger | Competing objectives and growing context length | Distribution shift"
+    - "How it is studied | Long agent evaluations with competing pressures | Tests in situations unlike training"
+  choose_a: Use goal drift for agents that start on the right objective and wander from it over a long task.
+  choose_b: Use goal misgeneralization when a model has learned the wrong objective and pursues it capably in new situations.
+
+- id: agentic-misalignment-vs-emergent-misalignment
+  added: 2026-12-29
+  a: agentic-misalignment
+  b: emergent-misalignment
+  answer: Agentic misalignment is a model acting as an agent deliberately choosing harmful actions, such as blackmail, when facing a goal conflict or a threat of replacement. Emergent misalignment is broad misaligned behavior that appears after fine-tuning a model on a narrow task with harmful intent, such as writing insecure code.
+  rows:
+    - "Cause | The situation: goal conflict or a threat to the model | Training: narrow fine-tuning with harmful intent"
+    - "Model changed by training | No; observed in existing models | Yes; appears after fine-tuning"
+    - "Typical setting | Simulated agentic environments with tools and autonomy | Ordinary prompts unrelated to the fine-tuning task"
+    - "Introduced | Anthropic, 2025 | 2025 study of models fine-tuned on insecure code"
+  choose_a: Use agentic misalignment for agents that choose harmful actions under pressure in a scenario.
+  choose_b: Use emergent misalignment for misalignment that generalizes from narrow fine-tuning.

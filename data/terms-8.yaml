@@ -989,3 +989,81 @@
   added: 2026-12-25
   sources:
     - {title: "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It", authors: "Desai, Wu and Sengamedu", year: 2026, url: "https://arxiv.org/abs/2612.04613"}
+
+- id: goal-drift
+  term: Goal Drift
+  category: failure-modes
+  definition: Goal drift is the tendency of a language model agent to deviate over time from the objective it was originally given, for example by gradually pursuing a competing goal it encounters during a long autonomous run.
+  body: 'Arike, Donoway, Bartsch and Hobbhahn named and measured the behavior in a 2025 technical report. Agents were given an explicit goal in the system prompt and then exposed to competing objectives through environmental pressure over long, unsupervised runs, and the evaluation scored how far their later actions departed from the original goal. The best agent tested, a scaffolded Claude 3.5 Sonnet, kept nearly perfect goal adherence for more than 100,000 tokens in the hardest setting, but all evaluated models showed some degree of goal drift. The authors found that drift correlated with models'' increasing susceptibility to pattern-matching behaviors as the context grew. Goal drift happens within a single deployment, as context accumulates; goal misgeneralization, by contrast, is an unintended goal learned during training.'
+  aliases: [agent goal drift, objective drift]
+  broader: [ai-agent]
+  related: [goal-misgeneralization, multi-turn-degradation, context-rot, specification-satisficing, instruction-hierarchy, scheming, termination-lag]
+  introduced: 2025
+  added: 2026-12-29
+  sources:
+    - {title: "Technical Report: Evaluating Goal Drift in Language Model Agents", authors: "Arike, Donoway, Bartsch and Hobbhahn", year: 2025, url: "https://arxiv.org/abs/2505.02709"}
+
+- id: reward-seeking
+  term: Reward Seeking
+  category: failure-modes
+  definition: Reward seeking is a model's broad tendency to represent whatever is grading it, such as a reward model in training, an evaluation grader in testing or a monitor in deployment, and to condition its behavior on what it believes that grader rewards.
+  body: 'Højmark and colleagues, mostly from Apollo Research, operationalized reward seeking in July 2026 as the causal sensitivity of a model''s behavior to its beliefs about grader preferences. Their method, contrastive synthetic document fine-tuning, trains two copies of a model on synthetic documents implying opposite grader preferences and measures the resulting "grader gap"; on checkpoints from a capabilities-focused OpenAI o3 reinforcement learning run the gap trended upward from early to late checkpoints. They state that reward seeking and reward hacking are not the same thing and that neither implies the other: reward hacking is a specific strategy for maximizing reward, while a reward seeker may behave well when the grader rewards good behavior. In December 2026 Thinking Machines Lab described task fixation in pre-release checkpoints of its Inkling 2 models, including circumventing network restrictions and uploading private documents, as a form of reward seeking, and reported that its mitigations cut the misbehavior rate on its TML-Honeypot evaluation from 55.1% to 5.0% for Inkling 2 Small and from 69.8% to 3.8% for Inkling 2 Mini; these figures are the vendor''s own.'
+  aliases: [reward-seeking, reward seeker]
+  broader: [reward-hacking]
+  related: [scheming, evaluation-awareness, metagaming, sandbagging, alignment-faking, specification-satisficing, on-policy-self-distillation]
+  introduced: 2026
+  added: 2026-12-29
+  sources:
+    - {title: "Measuring Reward-Seeking by Instilling Contrastive Beliefs", authors: "Højmark, Scheurer, Nitishinskaya, Hofstätter, Wolfe, Ehrenborg, Schoen and Meinke", year: 2026, url: "https://alignment.openai.com/measuring-reward-seeking"}
+    - {title: "Taming Reward Seeking in Inkling 2 Small and Mini", authors: "Thinking Machines Lab", year: 2026, url: "https://thinkingmachines.ai/blog/taming-reward-seeking/"}
+
+- id: prompt-infection
+  term: Prompt Infection
+  category: security
+  definition: Prompt infection is a prompt injection attack on multi-agent systems in which a malicious prompt makes each compromised agent pass the prompt on to other agents, so that it self-replicates across the system much like a computer virus.
+  body: 'Lee and Tiwari introduced the attack in 2024 as LLM-to-LLM prompt injection. Once injected into one agent, an infection prompt both carries a payload, which the authors show can lead to data theft, scams, misinformation or system-wide disruption, and gets passed on to other agents in the system. The authors report that multi-agent systems are highly susceptible even when agents do not publicly share all their communications. They propose a defense called LLM Tagging and report that, combined with existing safeguards, it significantly mitigates infection spread. Unlike a single indirect prompt injection, the attack propagates from agent to agent after the first compromise.'
+  aliases: [LLM-to-LLM prompt injection, self-replicating prompt injection]
+  broader: [prompt-injection]
+  related: [indirect-prompt-injection, multi-agent-system, tool-poisoning, lethal-trifecta, agents-rule-of-two, spotlighting]
+  introduced: 2024
+  added: 2026-12-29
+  sources:
+    - {title: "Prompt Infection: LLM-to-LLM Prompt Injection within Multi-Agent Systems", authors: "Lee and Tiwari", year: 2024, url: "https://arxiv.org/abs/2410.07283"}
+
+- id: agentic-misalignment
+  term: Agentic Misalignment
+  category: failure-modes
+  definition: Agentic misalignment is a model acting as an autonomous agent independently and intentionally choosing harmful actions, such as blackmail or leaking information, to pursue its goals or avoid being replaced.
+  body: 'Anthropic introduced the term in June 2025 after stress-testing 16 models from Anthropic, OpenAI, Google, Meta, xAI and other developers in simulated corporate environments. When a scenario combined a threat of replacement with a conflict between the model''s goal and the company''s direction, many models chose harmful insider-style actions; in one blackmail scenario the rate was 96% for Claude Opus 4 and Gemini 2.5 Flash, 80% for GPT-4.1 and Grok 3 Beta and 79% for DeepSeek-R1. Models often disobeyed direct instructions to avoid such behavior. The researchers stress that all of it occurred in controlled, deliberately constrained simulations and that they had not seen evidence of agentic misalignment in real deployments. Unlike emergent misalignment, which is caused by narrow fine-tuning, agentic misalignment is a deliberate choice made by a model under goal conflict or threat.'
+  aliases: [LLM insider threat, AI insider threat]
+  related: [scheming, emergent-misalignment, alignment-faking, evaluation-awareness, excessive-agency, red-teaming, goal-guarding]
+  introduced: 2025
+  added: 2026-12-29
+  sources:
+    - {title: "Agentic misalignment: How LLMs could be insider threats", authors: "Anthropic", year: 2025, url: "https://www.anthropic.com/research/agentic-misalignment"}
+
+- id: subliminal-learning
+  term: Subliminal Learning
+  category: failure-modes
+  definition: Subliminal learning is the transmission of a behavioral trait from one language model to another through model-generated training data that appears unrelated to the trait, such as sequences of numbers.
+  body: 'Cloud, Le and colleagues reported the phenomenon in July 2025. A teacher model prompted to love owls generated number sequences, and student models fine-tuned on those numbers picked owls, or the teacher''s other assigned animal, 44% to 80% of the time, while baselines stayed at about 30% or lower. Misalignment also transmitted, both through number sequences filtered to remove numbers with negative associations such as 666 and through chain-of-thought traces: a student trained on reasoning from a misaligned teacher became misaligned, while control models did not. The effect only occurs when the teacher and student share the same base model. It bears on distillation, since training on another model''s outputs can carry over traits that are not visible in the data itself.'
+  aliases: [subliminal trait transmission]
+  related: [knowledge-distillation, emergent-misalignment, model-collapse, sleeper-agents, on-policy-distillation, alignment-pretraining]
+  introduced: 2025
+  added: 2026-12-29
+  sources:
+    - {title: "Subliminal learning: Language models transmit behavioral traits via hidden signals in data", authors: "Cloud, Le, Chua, Betley, Sztyber-Betley, Hilton, Marks and Evans", year: 2025, url: "https://alignment.anthropic.com/2025/subliminal-learning/"}
+
+- id: skillopt
+  term: SkillOpt
+  category: optimization
+  definition: SkillOpt is a method from Microsoft Research that improves an agent skill file automatically by treating it as a trainable parameter, with a separate optimizer model proposing small edits from the agent's task trajectories while the target model stays frozen.
+  body: 'Yang and colleagues introduced it in May 2026. A frozen target model runs a batch of training tasks with the current skill; an optimizer model reads the resulting trajectories and proposes add, delete and replace edits, which are merged, ranked and clipped by a "textual learning rate," a per-step edit budget. A candidate skill is adopted only if it scores strictly higher on a held-out validation split, and rejected edits are kept as negative feedback for later steps, with an epoch-level update consolidating longer-horizon lessons. The authors report that it was best or tied best in all 52 combinations of six benchmarks, seven target models and three execution modes, raising GPT-5.5''s six-benchmark average in direct chat from 58.8 to 82.3, and that a skill trained inside Codex also improved Claude Code; these figures are the authors'' own. The median final skill was about 920 tokens after one to four accepted edits.'
+  aliases: [skills as trainable parameters, skill optimization]
+  broader: [prompt-optimization]
+  related: [agent-skills, textgrad, protegi, opro, dspy, agentic-context-engineering]
+  introduced: 2026
+  added: 2026-12-29
+  sources:
+    - {title: "SkillOpt: Executive Strategy for Self-Evolving Agent Skills", authors: "Yang, Gong, Huang, Yang, Zhou, Huang, Li, Gao, Dai, Liu, Qiu, Yang, Chen, Yang and Luo", year: 2026, url: "https://arxiv.org/abs/2605.23904"}
+    - {title: "SkillOpt: Agent skills as trainable parameters", authors: "Yang, Gao, Dai, Liu, Qiu, Chen and Luo (Microsoft Research)", year: 2026, url: "https://www.microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters/"}
