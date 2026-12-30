@@ -180,13 +180,15 @@
 - id: structured-outputs
   term: Structured Outputs
   category: retrieval-tools
-  definition: Structured outputs constrain a language model to produce responses that conform to a specified format, typically a JSON Schema, either through instructions or through constrained decoding that guarantees validity.
-  body: Instruction-only approaches can still produce malformed output, while constrained decoding masks tokens that would violate the schema at each step. Structured outputs are essential for passing model results reliably to downstream code.
+  definition: Structured outputs constrain a language model to produce responses that conform to a specified format, typically a JSON Schema, either through instructions or through constrained decoding that enforces the schema as tokens are generated.
+  body: 'Instruction-only approaches can still produce malformed output, while constrained decoding masks tokens that would violate the schema at each step. Structured outputs are essential for passing model results reliably to downstream code. Constrained decoding is often described as guaranteeing a schema match, but vendors do not all promise this: Anthropic states that on Claude Opus 5.6 and Sonnet 5.6, released in December 2026, the API no longer guarantees that a response matches the schema, for both JSON outputs and strict tool use, and a response that cannot match ends with the stop reason schema_enforcement_failed, so applications should check the stop reason before parsing.'
   aliases: [JSON mode, constrained decoding, schema-constrained generation]
   related: [function-calling, prefill, delimiters]
+  updated: 2026-12-29
   sources:
     - {title: "Structured model outputs", authors: "OpenAI", year: 2024, url: "https://developers.openai.com/api/docs/guides/structured-outputs"}
     - {title: "Efficient Guided Generation for Large Language Models", authors: "Willard & Louf", year: 2023, url: "https://arxiv.org/abs/2307.09702"}
+    - {title: "Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6", authors: "Anthropic", year: 2026, url: "https://claude.com/changelog/structured-outputs-v2"}
 
 # ---------------- Agents ----------------
 
