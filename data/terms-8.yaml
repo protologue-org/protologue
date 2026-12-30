@@ -977,3 +977,15 @@
   added: 2026-12-22
   sources:
     - {title: "Self-Distilled Reasoner: On-Policy Self-Distillation for Large Language Models", authors: "Zhao, Xie, Liu, Huang, Pang, Chen and Grover", year: 2026, url: "https://arxiv.org/abs/2601.18734"}
+
+- id: over-engineering
+  term: Over-Engineering
+  category: failure-modes
+  definition: Over-engineering is the tendency of a coding agent to produce a patch with code changes beyond the minimal set needed to resolve its task, such as unrequested tests, documentation, error handling or refactoring.
+  body: 'Desai, Wu and Sengamedu of Amazon defined the behavior in a December 2026 paper and measured it with an Over-Engineering Score, the number of lines an agent''s patch changes divided by the number changed by the human reference patch, with variants that exclude test files or separate changes inside and outside the files the reference patch touches. Across 14 agents from seven providers on SWE-bench Verified, median patch size ranged from 0.67 to 8.20 times the reference; resolution was highest, 59.6%, for patches 1 to 1.5 times the reference size and 34.8% for patches over ten times, an association the authors do not present as causal. A short system-prompt instruction to make the minimal change and not to add tests, documentation, annotations, error handling or refactoring unless asked lowered the mean score by 40% and cut input tokens for 13 of 14 models, with no significant pooled change in resolve rate; most of the removed code was unrequested test code, and the reduction outside test files was 14%. The authors also report results on SWE-bench Multilingual and SWE-bench Pro. All figures are the authors'' own.'
+  aliases: [coding agent over-engineering, Over-Engineering Score, OES]
+  related: [coding-agent, swe-bench, specification-satisficing, overthinking, instruction-following, system-prompt, harness-tax, vibe-coding]
+  introduced: 2026
+  added: 2026-12-25
+  sources:
+    - {title: "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It", authors: "Desai, Wu and Sengamedu", year: 2026, url: "https://arxiv.org/abs/2612.04613"}
