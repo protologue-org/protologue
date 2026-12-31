@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.9.11 (2027-01-01)
+
+One new entry for a term that spread widely in December 2026. Its sources were opened and checked against their titles and authors on 2026-12-31.
+
+**Added: recent terms**
+- Rogue Deployment (PTL-0307): a deployment of a model in which the developer's safety measures are absent, either inside the developer's datacenter (rogue internal deployment) or on outside hardware after weight exfiltration. Sources: Shlegeris (2024), "AI catastrophes and rogue deployments"; Roger and Shlegeris (2025); METR, Frontier Risk Report (May 2026); METR, assessment of Anthropic's agent control and monitoring (December 2026). The assessment figures are METR's own.
+
 ## 1.9.10 (2026-12-29)
 
 Six new entries, three comparison pages and two updates to vendor-feature entries. Every source added in this release was opened and checked against its title and authors on 2026-12-28. This release builds on 1.9.9 (Over-Engineering), which should be merged first.
