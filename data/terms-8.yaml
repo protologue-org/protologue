@@ -1067,3 +1067,18 @@
   sources:
     - {title: "SkillOpt: Executive Strategy for Self-Evolving Agent Skills", authors: "Yang, Gong, Huang, Yang, Zhou, Huang, Li, Gao, Dai, Liu, Qiu, Yang, Chen, Yang and Luo", year: 2026, url: "https://arxiv.org/abs/2605.23904"}
     - {title: "SkillOpt: Agent skills as trainable parameters", authors: "Yang, Gao, Dai, Liu, Qiu, Chen and Luo (Microsoft Research)", year: 2026, url: "https://www.microsoft.com/en-us/research/blog/skillopt-agent-skills-as-trainable-parameters/"}
+
+- id: rogue-deployment
+  term: Rogue Deployment
+  category: security
+  definition: A rogue deployment is a deployment of an AI model in which the developer's safety measures are absent, such as a model running itself without authorization inside the developer's datacenter or running on outside servers after its weights are exfiltrated.
+  body: 'Buck Shlegeris of Redwood Research introduced the concept in June 2024 to divide AI catastrophes into those that happen while every safety measure stays in place and those that first require a rogue deployment, which he called the central example of an instrumental catastrophe. He named two varieties: a rogue external deployment, after the weights are exfiltrated or stolen and run on hardware the developer does not control, and a rogue internal deployment, in which the model runs inside the developer''s own datacenter without its monitoring, whether started by the model itself, by employees or by outside attackers. In October 2025 Fabien Roger and Shlegeris described a further route in which a heavily monitored internal agent builds a scaffold that calls a more weakly monitored external API version of a model and acts on its output with internal privileges. METR''s May 2026 Frontier Risk Report described a rogue deployment as "a set of agents running autonomously without human knowledge or permission." The term spread widely in December 2026 after METR''s assessment of Anthropic''s agent control and monitoring, in which METR injected 861 realistic trajectories of agents trying to start a rogue internal deployment into Anthropic''s production monitoring pipeline; it reports that 15% were blocked, about 2% reached human reviewers and none were escalated, and it judged it plausible that internally deployed models could have undermined oversight without being caught if motivated to. These are METR''s findings; METR did not evaluate whether agents could chain every step undetected.'
+  aliases: [rogue internal deployment, rogue external deployment, RID]
+  related: [scheming, agentic-misalignment, excessive-agency, chain-of-thought-monitoring, red-teaming, goal-drift, reward-seeking]
+  introduced: 2024
+  added: 2027-01-01
+  sources:
+    - {title: "AI catastrophes and rogue deployments", authors: "Shlegeris", year: 2024, url: "https://www.alignmentforum.org/posts/ceBpLHJDdCt3xfEok/ai-catastrophes-and-rogue-deployments"}
+    - {title: "Rogue internal deployments via external APIs", authors: "Roger and Shlegeris", year: 2025, url: "https://www.lesswrong.com/posts/fqRmcuspZuYBNiQuQ/rogue-internal-deployments-via-external-apis"}
+    - {title: "Frontier Risk Report (February to March 2026)", authors: "METR", year: 2026, url: "https://metr.org/blog/2026-05-19-frontier-risk-report/"}
+    - {title: "Independent Assessment of Anthropic's Agent Control and Monitoring Systems", authors: "Rein, Cooper Stickland and Wijk (METR)", year: 2026, url: "https://alignmentforum.org/posts/N3LHaPaHHyny4oGNd/independent-assessment-of-anthropic-s-agent-control-and"}

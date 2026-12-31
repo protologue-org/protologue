@@ -240,6 +240,7 @@
  "rlaif": "PTL-0244",
  "rlhf": "PTL-0011",
  "rlvr": "PTL-0156",
+ "rogue-deployment": "PTL-0307",
  "role-prompting": "PTL-0016",
  "rotary-position-embedding": "PTL-0251",
  "routing": "PTL-0066",
